@@ -82,5 +82,4 @@ travel-website/
 
 - The user store is intentionally simple and stores passwords as plain text because this is a classroom simulation, **not** a production authentication system.
 - Contact form submissions are validated and acknowledged with a flash message; nothing is persisted.
-- The mobile menu and gallery filters are built with pure CSS (checkbox and radio inputs), so the project contains no JavaScript.
 - Images are stored locally in `static/images/` so the site works without an internet connection. Google Fonts load from a CDN and gracefully fall back to system fonts when offline.

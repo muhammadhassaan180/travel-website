@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+
+{% block title %}Services — Wanderly Travel Co.{% endblock %}
+
+{% block content %}
+<section class="page-hero" style="background-image: linear-gradient(110deg, rgba(8,35,33,.92), rgba(8,35,33,.5)), url('{{ url_for('static', filename='images/dubai.jpg') }}');">
+  <div class="container">
+    <p class="breadcrumbs"><a href="{{ url_for('home') }}">Home</a><span>/</span>Services</p>
+    <h1>Everything between you and the departure gate.</h1>
+    <p>From the first rough idea to the taxi home, we handle the moving parts so you can focus on the view.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What we offer</p>
+      <h2>Six ways we make travel easier.</h2>
+      <p class="lede">Pick one, or hand us the whole trip. Either way, you keep talking to the same planner.</p>
+    </div>
+
+    <div class="card-grid services-grid">
+      {% for service in services %}
+      <article class="service-card">
+        <div class="service-icon">{{ icon(service.icon, 28) }}</div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.desc }}</p>
+        <a class="text-link" href="{{ url_for('contact') }}">Ask about this {{ icon('arrow-right', 16) }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Travel packages</p>
+      <h2>Simple starting points.</h2>
+      <p class="lede">Every package is a baseline, not a box. We tailor the details once we know how you like to travel.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="plans-table">
+        <thead>
+          <tr>
+            <th>Package</th>
+            <th>Best for</th>
+            <th>Duration</th>
+            <th>From</th>
+            <th><span class="sr-only">Enquire</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for plan in plans %}
+          <tr class="{{ 'featured-row' if plan.featured }}">
+            <td>
+              <strong>{{ plan.name }}</strong>
+              {% if plan.featured %}<span class="mini-badge">Most popular</span>{% endif %}
+              <span class="table-sub">{{ plan.includes }}</span>
+            </td>
+            <td>{{ plan.best_for }}</td>
+            <td>{{ plan.duration }}</td>
+            <td class="price">${{ plan.price }}</td>
+            <td class="table-action">
+              <a class="btn btn-small {{ 'btn-primary' if plan.featured else 'btn-outline' }}" href="{{ url_for('contact') }}">Enquire</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Prices are per person, based on double occupancy. Flights quoted separately.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band" style="background-image: linear-gradient(110deg, rgba(8,35,33,.88), rgba(8,35,33,.35)), url('{{ url_for('static', filename='images/iceland.jpg') }}');">
+      <div class="cta-content">
+        <p class="eyebrow light">Not sure where to start?</p>
+        <h2>Tell us the feeling, we'll find the place.</h2>
+        <p>Quiet beach, big city, long hike or a table worth flying for — we'll build the route around it.</p>
+        <a href="{{ url_for('contact') }}" class="btn btn-primary">Start a conversation</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

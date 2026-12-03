@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Wanderly — Travel Beyond the Ordinary{% endblock %}</title>
+  <meta name="description" content="{% block description %}Wanderly crafts thoughtful, tailor-made journeys for curious travellers — from island escapes to slow city breaks.{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  {% from "macros.html" import icon %}
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="{{ url_for('home') }}">
+        {{ icon('compass') }}<span>Wander<em>ly</em></span>
+      </a>
+
+      <input class="nav-toggle-input" type="checkbox" id="navToggle" aria-label="Toggle navigation">
+      <label class="nav-toggle" for="navToggle" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' }}">Home</a></li>
+          <li><a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">About</a></li>
+          <li><a href="{{ url_for('services') }}" class="{{ 'active' if request.endpoint == 'services' }}">Services</a></li>
+          <li><a href="{{ url_for('gallery') }}" class="{{ 'active' if request.endpoint == 'gallery' }}">Gallery</a></li>
+          <li><a href="{{ url_for('contact') }}" class="{{ 'active' if request.endpoint == 'contact' }}">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          {% if current_user %}
+            <span class="nav-user">Hi, {{ current_user.full_name.split()[0] }}</span>
+            <a class="btn btn-small btn-outline" href="{{ url_for('logout') }}">Log out</a>
+          {% else %}
+            <a class="nav-login {{ 'active' if request.endpoint == 'login' }}" href="{{ url_for('login') }}">Sign in</a>
+            <a class="btn btn-small btn-primary {{ 'active' if request.endpoint == 'register' }}" href="{{ url_for('register') }}">Create account</a>
+          {% endif %}
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        <div class="container">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}" role="alert">
+              <span>{{ message }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="{{ url_for('home') }}">{{ icon('compass') }}<span>Wander<em>ly</em></span></a>
+          <p>Thoughtfully planned journeys for curious travellers. We find the quiet corners, the good tables and the stories worth bringing home.</p>
+          <div class="socials">
+            <a href="{{ url_for('contact') }}" aria-label="Instagram">IG</a>
+            <a href="{{ url_for('contact') }}" aria-label="Facebook">FB</a>
+            <a href="{{ url_for('contact') }}" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About us</a></li>
+            <li><a href="{{ url_for('gallery') }}">Gallery</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="{{ url_for('services') }}">Custom itineraries</a></li>
+            <li><a href="{{ url_for('services') }}">Flights &amp; stays</a></li>
+            <li><a href="{{ url_for('services') }}">Group tours</a></li>
+            <li><a href="{{ url_for('services') }}">Travel insurance</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Say hello</h4>
+          <ul class="footer-contact">
+            <li>12 Harbour Lane, Karachi, Pakistan</li>
+            <li><a href="mailto:hello@wanderly.travel">hello@wanderly.travel</a></li>
+            <li><a href="tel:+923001234567">+92 300 123 4567</a></li>
+            <li>Mon–Fri · 9am–6pm PKT</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; {{ current_year }} Wanderly Travel Co. All rights reserved.</span>
+        <span>Designed &amp; developed by Muhammad Hassaan · Built with Flask, HTML &amp; CSS.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+
+{% block title %}Gallery — Wanderly Travel Co.{% endblock %}
+
+{% block content %}
+<section class="page-hero" style="background-image: linear-gradient(110deg, rgba(8,35,33,.9), rgba(8,35,33,.45)), url('{{ url_for('static', filename='images/maldives.jpg') }}');">
+  <div class="container">
+    <p class="breadcrumbs"><a href="{{ url_for('home') }}">Home</a><span>/</span>Gallery</p>
+    <h1>Postcards from the road.</h1>
+    <p>A small collection of the places, light and quiet moments that keep us planning the next trip.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="gallery-shell">
+      <input class="filter-input" type="radio" name="gallery-filter" id="filter-all" checked>
+      <input class="filter-input" type="radio" name="gallery-filter" id="filter-beaches">
+      <input class="filter-input" type="radio" name="gallery-filter" id="filter-cities">
+      <input class="filter-input" type="radio" name="gallery-filter" id="filter-nature">
+
+      <div class="gallery-filter" role="group" aria-label="Filter gallery by theme">
+        <label class="filter-btn" for="filter-all">All photos</label>
+        <label class="filter-btn" for="filter-beaches">Beaches &amp; islands</label>
+        <label class="filter-btn" for="filter-cities">Cities</label>
+        <label class="filter-btn" for="filter-nature">Nature</label>
+      </div>
+
+      <div class="gallery-grid">
+        {% for photo in photos %}
+        <figure class="gallery-item {{ photo.span }}" data-category="{{ photo.category }}">
+          <img src="{{ url_for('static', filename='images/' ~ photo.image) }}"
+               alt="{{ photo.title }} — {{ photo.place }}" loading="lazy">
+          <figcaption class="gallery-caption">
+            <strong>{{ photo.title }}</strong>
+            <span>{{ photo.place }}</span>
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+
+      <p class="gallery-note">Photography from our own trips and the local photographers we work with.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Make it yours</p>
+      <h2>See a place you'd like to wake up in?</h2>
+      <p class="lede">Tell us which photos caught your eye and we'll turn them into a route with dates, stays and a sensible budget.</p>
+      <a class="btn btn-primary" href="{{ url_for('contact') }}">Plan a trip from the gallery</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

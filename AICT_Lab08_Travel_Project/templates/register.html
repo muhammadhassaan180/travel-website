@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+
+{% block title %}Create an account — Wanderly Travel Co.{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-visual" style="background-image: linear-gradient(180deg, rgba(8,35,33,.15), rgba(8,35,33,.85)), url('{{ url_for('static', filename='images/santorini.jpg') }}');">
+        <div class="auth-quote">
+          <p>“Travel far enough, you meet yourself.”</p>
+          <span>— David Mitchell</span>
+        </div>
+      </div>
+
+      <div class="auth-body">
+        <p class="eyebrow">Join Wanderly</p>
+        <h1>Create your account</h1>
+        <p class="auth-sub">Save trips, share ideas with your travel planner and keep every itinerary in one place.</p>
+
+        <form method="POST" action="{{ url_for('register') }}" class="auth-form">
+          <div class="field">
+            <label for="full_name">Full name</label>
+            <input type="text" id="full_name" name="full_name" value="{{ form.full_name }}"
+                   placeholder="Your full name" required minlength="3" autocomplete="name" autofocus>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ form.email }}"
+                   placeholder="you@example.com" required autocomplete="email">
+          </div>
+
+          <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="{{ form.username }}"
+                   placeholder="e.g. hassaan_travels" required minlength="3" maxlength="20"
+                   pattern="[A-Za-z0-9_]{3,20}" autocomplete="username">
+            <small class="field-hint">3–20 characters. Letters, numbers and underscores only.</small>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" placeholder="At least 6 characters"
+                     required minlength="6" autocomplete="new-password">
+            </div>
+
+            <div class="field">
+              <label for="confirm_password">Confirm password</label>
+              <input type="password" id="confirm_password" name="confirm_password" placeholder="Repeat password"
+                     required minlength="6" autocomplete="new-password">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create account {{ icon('arrow-right', 18) }}</button>
+        </form>
+
+        <p class="auth-alt">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

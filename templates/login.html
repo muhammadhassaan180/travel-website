@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+
+{% block title %}Sign in — Wanderly Travel Co.{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="container">
+    <div class="auth-card">
+      <div class="auth-visual" style="background-image: linear-gradient(180deg, rgba(8,35,33,.15), rgba(8,35,33,.85)), url('{{ url_for('static', filename='images/maldives.jpg') }}');">
+        <div class="auth-quote">
+          <p>“The world is a book, and those who do not travel read only one page.”</p>
+          <span>— Saint Augustine</span>
+        </div>
+      </div>
+
+      <div class="auth-body">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Sign in to Wanderly</h1>
+        <p class="auth-sub">Pick up where you left off — saved itineraries, past trips and your next idea.</p>
+
+        <div class="demo-box">
+          <strong>Demo account</strong><br>
+          Username: <code>demo</code> &nbsp;·&nbsp; Password: <code>demo123</code>
+        </div>
+
+        <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+          <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="{{ username }}" placeholder="e.g. demo"
+                   required autofocus autocomplete="username">
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Your password"
+                   required autocomplete="current-password">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Log in {{ icon('arrow-right', 18) }}</button>
+        </form>
+
+        <p class="auth-alt">New to Wanderly? <a href="{{ url_for('register') }}">Create an account</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -42,23 +42,25 @@ You can also create a new account from `/register`; it is stored in memory for t
 ## Project structure
 
 ```
-AICT_Lab08_Travel_Project/
-├── app.py                  # Flask routes, page data and simulated auth
-├── requirements.txt
-├── README.md
-├── static/
-│   ├── css/style.css       # All styling, responsive layout and CSS-only interactions
-│   └── images/             # Local photography used across the site
-└── templates/
-    ├── base.html           # Shared layout: navbar, flash messages, footer
-    ├── macros.html         # Reusable inline SVG icons
-    ├── index.html
-    ├── about.html
-    ├── services.html
-    ├── gallery.html
-    ├── contact.html
-    ├── login.html
-    └── register.html
+travel-website/
+├── .gitignore              # Python/venv files kept out of Git
+├── README.md               # This file
+└── AICT_Lab08_Travel_Project/
+    ├── app.py              # Flask routes, page data and simulated auth
+    ├── requirements.txt
+    ├── static/
+    │   ├── css/style.css   # All styling, responsive layout and CSS-only interactions
+    │   └── images/         # Local photography used across the site
+    └── templates/
+        ├── base.html       # Shared layout: navbar, flash messages, footer
+        ├── macros.html     # Reusable inline SVG icons
+        ├── index.html
+        ├── about.html
+        ├── services.html
+        ├── gallery.html
+        ├── contact.html
+        ├── login.html
+        └── register.html
 ```
 
 ## Lab requirements checklist
